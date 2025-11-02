@@ -1,6 +1,4 @@
-import 'dart:convert';
 
-import 'package:practica_simpsons_ruedaserranofranciscojavier/Utils/UtilsError.dart';
 import 'package:practica_simpsons_ruedaserranofranciscojavier/models/character_model.dart';
 import 'package:http/http.dart' as http;
 

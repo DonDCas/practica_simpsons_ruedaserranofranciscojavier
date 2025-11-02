@@ -34,7 +34,6 @@
 
   <script>
     // The value below is injected by flutter build, do not touch.
-    const serviceWorkerVersion = null;
   </script>
   <!-- This script adds the flutter initialization JS code -->
   <script src="flutter.js" defer></script>
@@ -45,7 +44,8 @@
       // Download main.dart.js
       _flutter.loader.loadEntrypoint({
         serviceWorker: {
-          serviceWorkerVersion: serviceWorkerVersion,
+          // CORRECCIÓN 1: Reemplaza la variable JS por el token de plantilla.
+          serviceWorkerVersion: '{{flutter_service_worker_version}}', 
         },
         onEntrypointLoaded: function(engineInitializer) {
           engineInitializer.initializeEngine().then(function(appRunner) {
@@ -54,6 +54,6 @@
         }
       });
     });
-  </script>
+</script>
 </body>
 </html>

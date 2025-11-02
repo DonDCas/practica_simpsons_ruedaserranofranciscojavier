@@ -19,29 +19,29 @@ class CharacterWidget extends StatelessWidget {
               image: NetworkImage(character.getImage(),),
             ),
           ),
-          SizedBox(height: 20),
+          const SizedBox(height: 20),
           Text(
             character.name,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 30, 
               fontWeight: FontWeight.bold
             ),
           ),
-          SizedBox(
+          const SizedBox(
             height: 10,
           ),
           Text(
             character.occupation, 
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 20
             )
           ),
-          SizedBox(
+          const SizedBox(
             height: 20
           ),
-          Row(
+          Row( 
             mainAxisAlignment: MainAxisAlignment.center,
-            children: [
+            children: [ (character.age != null) ?
               Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(30),
@@ -50,15 +50,16 @@ class CharacterWidget extends StatelessWidget {
                 child:Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Text(
-                    'Age: ${character.age}',
-                    style: TextStyle(
+                    (character.age!=null) ? 'Age: ${character.age}' : "Unkwnon",
+                    style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold
                     ),
                   ),
                 ),
-              ),
-              SizedBox(width: 20),
+              )
+              : SizedBox.shrink(),
+              const SizedBox(width: 20),
               Container(
                 decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(30),
@@ -69,7 +70,7 @@ class CharacterWidget extends StatelessWidget {
                     padding: const EdgeInsets.all(8.0),
                     child: Text(
                       character.status,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize:20,
                         fontWeight: FontWeight.w900,
                         color: Colors.green,
